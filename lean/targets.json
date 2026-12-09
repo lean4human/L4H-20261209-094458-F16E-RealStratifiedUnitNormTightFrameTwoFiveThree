@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094458-F16E-RealStratifiedUnitNormTightFrameTwoFiveThree",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real stratified unit norm tight frame $\\operatorname{SUNTF}_{\\mathbb R}(2,5,3)$? Its entries would be vectors $\\phi_{r,n}\\in\\mathbb R^2$ for $1\\le r\\le3$ and $1\\le n\\le5$ satisfying both conditions below.\n\n1. Every $\\phi_{r,n}$ has norm one. For each layer $r$, there is a real constant $A_r>0$ such that $\\sum_{n=1}^{5}|\\langle\\phi_{r,n},x\\rangle|^2=A_r\\|x\\|^2$ for every $x\\in\\mathbb R^2$.\n2. There is a single real constant $\\Lambda\\ge0$ such that $\\frac13\\sum_{r=1}^{3}|\\langle\\phi_{r,n_1},\\phi_{r,n_2}\\rangle|^2=\\Lambda$ for every pair of distinct labels $n_1,n_2\\in\\{1,\\ldots,5\\}$.",
+          "title": "Does a real stratified unit norm tight frame with parameters (2, 5, 3) exist?",
+          "value": "An affirmative answer, together with the two-layer example and the stacking rule in Theorem 4.1(d), yields $\\operatorname{SUNTF}_{\\mathbb R}(2,5,R)$ for every integer $R\\ge2$."
+        },
+        "zh": {
+          "statement": "是否存在实分层单位范数紧框架 $\\operatorname{SUNTF}_{\\mathbb R}(2,5,3)$？其向量 $\\phi_{r,n}\\in\\mathbb R^2$ 的指标为 $1\\le r\\le3$、$1\\le n\\le5$，须满足以下两个条件。\n\n1. 每个 $\\phi_{r,n}$ 的范数为一。对每层 $r$，存在实常数 $A_r>0$，使得对所有 $x\\in\\mathbb R^2$，都有 $\\sum_{n=1}^{5}|\\langle\\phi_{r,n},x\\rangle|^2=A_r\\|x\\|^2$。\n2. 存在同一个实常数 $\\Lambda\\ge0$，使得对任意两个不同的列标签 $n_1,n_2\\in\\{1,\\ldots,5\\}$，都有 $\\frac13\\sum_{r=1}^{3}|\\langle\\phi_{r,n_1},\\phi_{r,n_2}\\rangle|^2=\\Lambda$。",
+          "title": "是否存在参数为 (2, 5, 3) 的实分层单位范数紧框架？",
+          "value": "若存在三层构造，则结合原文的两层构造及定理 4.1(d) 的叠层规则，可得每个整数 $R\\ge2$ 都有 $\\operatorname{SUNTF}_{\\mathbb R}(2,5,R)$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William J. Brinkley",
+          "Matthew Fickus",
+          "John Jasper",
+          "Dustin G. Mixon"
+        ],
+        "locator": "§4, Example 4.4, final paragraph, printed p. 25. Example 4.4 starts on p. 24.",
+        "path": "README.md",
+        "prior_credit": "Brinkley, Fickus, Jasper, and Mixon pose the three-layer question in Example 4.4 and construct the five-layer case in that example. Their Example 3.3 gives the two-layer case. TrureTuring verifies an explicit three-layer construction in the cited Lean declaration.",
+        "revision": "88150adf9a985b389c92335503dc0acd0e02b28d",
+        "sha256": "c7d0dadee09b15a65337a76e362661c8227e4ebf6b7005980e6746d1ac54bd72"
+      },
+      "state": "preparing",
+      "target_digest": "5b1f6f39263724b6b82e9b4d0f12f3328077ff963d73c272ea029b7cac73233a"
+    }
+  }
 }
