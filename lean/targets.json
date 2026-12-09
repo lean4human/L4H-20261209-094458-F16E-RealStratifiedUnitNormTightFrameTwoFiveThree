@@ -24,6 +24,30 @@
           "value": "若存在三层构造，则结合原文的两层构造及定理 4.1(d) 的叠层规则，可得每个整数 $R\\ge2$ 都有 $\\operatorname{SUNTF}_{\\mathbb R}(2,5,R)$。"
         }
       },
+      "review": {
+        "boundary_cases": "Both finite label sets are nonempty, so the layer average has denominator three. The tightness test includes x = 0. Stratification excludes diagonal label pairs while permitting repeated vectors at different labels.",
+        "correspondence": {
+          "conclusion": "A single family of fifteen labelled vectors satisfies unit norms and tightness in every layer and the common off-diagonal average across the three layers.",
+          "correspondence": "Choose bijections of the paper's label sets with Fin 3 and Fin 5 and an orthonormal basis in each layer. These choices preserve norms, sums and inner products. The operator equality is equivalent to the Lean quadratic-form identity by real polarization. Real absolute squares equal ordinary squares. The transport also works in reverse, with the standard real plane giving each layer space.",
+          "definitions": "The source uses labelled finite sequences and a common set of five column labels. Unit norm tightness is the norm-one condition together with a positive scalar frame operator. Stratification is a constant averaged squared inner product across all distinct label pairs.",
+          "hypotheses": "Each of the three layer spaces has real dimension two. Every vector is unit norm. The tightness scalar is positive in each layer, and one nonnegative stratification scalar applies across the entire family.",
+          "reviewer": "site-review-6dAJ-dvO20-abGXipoRG1dJQq5vIH678HLDKP1lhEqk",
+          "scope": "The target is the existence question at the fixed real triple in Example 4.4. Theorem 4.1(d) links its affirmative answer to additional layer counts. Problem 4.3 separately asks for an eventual threshold throughout both fields and all admissible dimensions.",
+          "source_statement": "Example 4.4, final paragraph, printed p. 25 of arXiv:2610.05302v1 asks whether a real SUNTF with (D,N,R) = (2,5,3) exists. Definition 3.2 is on printed p. 9 and the frame operator and tightness definitions are in §2, p. 4."
+        },
+        "dependencies": "The source correspondence uses §2, Definition 3.2 and Example 4.4. The target imports Mathlib's EuclideanSpace and finite real inner-product framework. The fixed TrureTuring construction enters the proof submission through a separate import.",
+        "domains": "The witness is indexed by Fin 3 × Fin 5 in the real Euclidean plane. The test vector x ranges over the whole plane and the frame and stratification scalars range over ℝ.",
+        "evidence": {
+          "audit_sha256": "974cf3e200ebbf5755cdcad06f22535183d0c1c606927a7d04fc8fdae6f3488c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "50f4a248355e27d070f411433ad691c9eed8636747448becf8febcbba7b4dd23"
+        },
+        "nonvacuity": "The three-layer witness uses (1,0) and four signed vectors per layer with u² = 3/8 and v² = 5/8. Each layer has frame constant 5/2, and the mean of the three squared Gram matrices has common off-diagonal value 3/8.",
+        "preparer": "site-publication-88150adf9a985b389c92335503dc0acd0e02b28d",
+        "reviewer": "site-review-6dAJ-dvO20-abGXipoRG1dJQq5vIH678HLDKP1lhEqk",
+        "source_sha256": "c7d0dadee09b15a65337a76e362661c8227e4ebf6b7005980e6746d1ac54bd72",
+        "target_digest": "5b1f6f39263724b6b82e9b4d0f12f3328077ff963d73c272ea029b7cac73233a"
+      },
       "source": {
         "authors": [
           "William J. Brinkley",
@@ -37,7 +61,7 @@
         "revision": "88150adf9a985b389c92335503dc0acd0e02b28d",
         "sha256": "c7d0dadee09b15a65337a76e362661c8227e4ebf6b7005980e6746d1ac54bd72"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b1f6f39263724b6b82e9b4d0f12f3328077ff963d73c272ea029b7cac73233a"
     }
   }

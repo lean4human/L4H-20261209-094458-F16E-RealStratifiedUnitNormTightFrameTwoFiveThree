@@ -1,0 +1,96 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does there exist a real stratified unit norm tight frame $\\operatorname{SUNTF}_{\\mathbb R}(2,5,3)$? Its entries would be vectors $\\phi_{r,n}\\in\\mathbb R^2$ for $1\\le r\\le3$ and $1\\le n\\le5$ satisfying both conditions below.",
+      "id": "existence-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ φ : Fin 3 → Fin 5 → EuclideanSpace ℝ (Fin 2),\n    (∀ r, RealSUNTF235.IsUNTF (φ r)) ∧ RealSUNTF235.IsStratified φ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every $\\phi_{r,n}$ has norm one.",
+      "id": "unit-norm",
+      "lean_fragment": "(∀ n, ‖φ n‖ = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each layer $r$, there is a real constant $A_r>0$ such that $\\sum_{n=1}^{5}|\\langle\\phi_{r,n},x\\rangle|^2=A_r\\|x\\|^2$ for every $x\\in\\mathbb R^2$.",
+      "id": "tightness-in-each-layer",
+      "lean_fragment": "∃ A : ℝ, 0 < A ∧ ∀ x : EuclideanSpace ℝ (Fin D),\n      ∑ n, ⟪φ n, x⟫_ℝ ^ 2 = A * ‖x‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a single real constant $\\Lambda\\ge0$ such that $\\frac13\\sum_{r=1}^{3}|\\langle\\phi_{r,n_1},\\phi_{r,n_2}\\rangle|^2=\\Lambda$ for every pair of distinct labels $n_1,n_2\\in\\{1,\\ldots,5\\}$.",
+      "id": "shared-stratification",
+      "lean_fragment": "∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ n₁ n₂ : Fin N, n₁ ≠ n₂ →\n    (1 / (R : ℝ)) * ∑ r, ⟪φ r n₁, φ r n₂⟫_ℝ ^ 2 = Λ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-88150adf9a985b389c92335503dc0acd0e02b28d",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes one real SUNTF with three layers of five vectors in dimension two. A three-layer witness and the paper's two-layer witness yield every integer layer count at least two by Theorem 4.1(d).",
+      "credit": "William J. Brinkley, Matthew Fickus, John Jasper and Dustin G. Mixon pose the question in Example 4.4 of Incoherent filter banks, arXiv:2610.05302v1. TrureTuring verifies the explicit affirmative construction in its fixed StratifiedTightFrameTwoFiveThree.result declaration.",
+      "motivation": "Example 3.3 gives a real two-layer frame, and Example 4.4 combines repetitions and a five-layer example to obtain every layer count at least four. The authors explicitly ask about three layers.",
+      "statement": "Does there exist a real stratified unit norm tight frame $\\operatorname{SUNTF}_{\\mathbb R}(2,5,3)$? Its entries would be vectors $\\phi_{r,n}\\in\\mathbb R^2$ for $1\\le r\\le3$ and $1\\le n\\le5$ satisfying both conditions below.\n\n1. Every $\\phi_{r,n}$ has norm one. For each layer $r$, there is a real constant $A_r>0$ such that $\\sum_{n=1}^{5}|\\langle\\phi_{r,n},x\\rangle|^2=A_r\\|x\\|^2$ for every $x\\in\\mathbb R^2$.\n2. There is a single real constant $\\Lambda\\ge0$ such that $\\frac13\\sum_{r=1}^{3}|\\langle\\phi_{r,n_1},\\phi_{r,n_2}\\rangle|^2=\\Lambda$ for every pair of distinct labels $n_1,n_2\\in\\{1,\\ldots,5\\}$.",
+      "title": "Does a real stratified unit norm tight frame with parameters (2, 5, 3) exist?"
+    },
+    "zh": {
+      "contribution": "冻结命题要求在二维实空间中构造三层、每层五个向量的分层单位范数紧框架。三层构造与原文的两层构造可按定理 4.1(d) 叠层，得到所有层数至少为二的情形。",
+      "credit": "William J. Brinkley、Matthew Fickus、John Jasper 和 Dustin G. Mixon 在《Incoherent filter banks》arXiv:2610.05302v1 的例 4.4 提出本题。TrureTuring 的固定声明 StratifiedTightFrameTwoFiveThree.result 验证三层构造。",
+      "motivation": "原文例 3.3 构造实两层框架。例 4.4 用两层和五层构造得到层数至少为四的全部情形，并明确留下三层情形。",
+      "statement": "是否存在实分层单位范数紧框架 $\\operatorname{SUNTF}_{\\mathbb R}(2,5,3)$？其向量 $\\phi_{r,n}\\in\\mathbb R^2$ 的指标为 $1\\le r\\le3$、$1\\le n\\le5$，须满足以下两个条件。\n\n1. 每个 $\\phi_{r,n}$ 的范数为一。对每层 $r$，存在实常数 $A_r>0$，使得对所有 $x\\in\\mathbb R^2$，都有 $\\sum_{n=1}^{5}|\\langle\\phi_{r,n},x\\rangle|^2=A_r\\|x\\|^2$。\n2. 存在同一个实常数 $\\Lambda\\ge0$，使得对任意两个不同的列标签 $n_1,n_2\\in\\{1,\\ldots,5\\}$，都有 $\\frac13\\sum_{r=1}^{3}|\\langle\\phi_{r,n_1},\\phi_{r,n_2}\\rangle|^2=\\Lambda$。",
+      "title": "是否存在参数为 (2, 5, 3) 的实分层单位范数紧框架？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094458-F16E-RealStratifiedUnitNormTightFrameTwoFiveThree",
+  "review_scope": {
+    "boundary_cases": "Both finite label sets are nonempty, so the layer average has denominator three. The tightness test includes x = 0. Stratification excludes diagonal label pairs while permitting repeated vectors at different labels.",
+    "correspondence": {
+      "conclusion": "A single family of fifteen labelled vectors satisfies unit norms and tightness in every layer and the common off-diagonal average across the three layers.",
+      "correspondence": "Choose bijections of the paper's label sets with Fin 3 and Fin 5 and an orthonormal basis in each layer. These choices preserve norms, sums and inner products. The operator equality is equivalent to the Lean quadratic-form identity by real polarization. Real absolute squares equal ordinary squares. The transport also works in reverse, with the standard real plane giving each layer space.",
+      "definitions": "The source uses labelled finite sequences and a common set of five column labels. Unit norm tightness is the norm-one condition together with a positive scalar frame operator. Stratification is a constant averaged squared inner product across all distinct label pairs.",
+      "hypotheses": "Each of the three layer spaces has real dimension two. Every vector is unit norm. The tightness scalar is positive in each layer, and one nonnegative stratification scalar applies across the entire family.",
+      "reviewer": "site-review-6dAJ-dvO20-abGXipoRG1dJQq5vIH678HLDKP1lhEqk",
+      "scope": "The target is the existence question at the fixed real triple in Example 4.4. Theorem 4.1(d) links its affirmative answer to additional layer counts. Problem 4.3 separately asks for an eventual threshold throughout both fields and all admissible dimensions.",
+      "source_statement": "Example 4.4, final paragraph, printed p. 25 of arXiv:2610.05302v1 asks whether a real SUNTF with (D,N,R) = (2,5,3) exists. Definition 3.2 is on printed p. 9 and the frame operator and tightness definitions are in §2, p. 4."
+    },
+    "dependencies": "The source correspondence uses §2, Definition 3.2 and Example 4.4. The target imports Mathlib's EuclideanSpace and finite real inner-product framework. The fixed TrureTuring construction enters the proof submission through a separate import.",
+    "domains": "The witness is indexed by Fin 3 × Fin 5 in the real Euclidean plane. The test vector x ranges over the whole plane and the frame and stratification scalars range over ℝ.",
+    "nonvacuity": "The three-layer witness uses (1,0) and four signed vectors per layer with u² = 3/8 and v² = 5/8. Each layer has frame constant 5/2, and the mean of the three squared Gram matrices has common off-diagonal value 3/8.",
+    "preparer": "site-publication-88150adf9a985b389c92335503dc0acd0e02b28d",
+    "reviewer": "site-review-6dAJ-dvO20-abGXipoRG1dJQq5vIH678HLDKP1lhEqk",
+    "source_sha256": "c7d0dadee09b15a65337a76e362661c8227e4ebf6b7005980e6746d1ac54bd72",
+    "target_digest": "5b1f6f39263724b6b82e9b4d0f12f3328077ff963d73c272ea029b7cac73233a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "William J. Brinkley",
+      "Matthew Fickus",
+      "John Jasper",
+      "Dustin G. Mixon"
+    ],
+    "locator": "§4, Example 4.4, final paragraph, printed p. 25. Example 4.4 starts on p. 24.",
+    "path": "README.md",
+    "prior_credit": "Brinkley, Fickus, Jasper, and Mixon pose the three-layer question in Example 4.4 and construct the five-layer case in that example. Their Example 3.3 gives the two-layer case. TrureTuring verifies an explicit three-layer construction in the cited Lean declaration.",
+    "revision": "88150adf9a985b389c92335503dc0acd0e02b28d",
+    "sha256": "c7d0dadee09b15a65337a76e362661c8227e4ebf6b7005980e6746d1ac54bd72"
+  },
+  "source_digest": "c7d0dadee09b15a65337a76e362661c8227e4ebf6b7005980e6746d1ac54bd72",
+  "sources": {
+    "README.md": {
+      "sha256": "c7d0dadee09b15a65337a76e362661c8227e4ebf6b7005980e6746d1ac54bd72"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.InnerProductSpace.PiL2\n\nopen scoped InnerProductSpace\n\n/-- A unit norm tight frame in a real Euclidean space. -/\ndef RealSUNTF235.IsUNTF {D N : ℕ} (φ : Fin N → EuclideanSpace ℝ (Fin D)) : Prop :=\n  (∀ n, ‖φ n‖ = 1) ∧\n    ∃ A : ℝ, 0 < A ∧ ∀ x : EuclideanSpace ℝ (Fin D),\n      ∑ n, ⟪φ n, x⟫_ℝ ^ 2 = A * ‖x‖ ^ 2\n\n/-- A common mean of squared inner products over layers for all distinct column labels. -/\ndef RealSUNTF235.IsStratified {D N R : ℕ}\n    (φ : Fin R → Fin N → EuclideanSpace ℝ (Fin D)) : Prop :=\n  ∃ Λ : ℝ, 0 ≤ Λ ∧ ∀ n₁ n₂ : Fin N, n₁ ≠ n₂ →\n    (1 / (R : ℝ)) * ∑ r, ⟪φ r n₁, φ r n₂⟫_ℝ ^ 2 = Λ\n\n/-- Existence of a real stratified unit norm tight frame with `(D, N, R) = (2, 5, 3)`. -/\ndef wishpool_target_prop : Prop :=\n  ∃ φ : Fin 3 → Fin 5 → EuclideanSpace ℝ (Fin 2),\n    (∀ r, RealSUNTF235.IsUNTF (φ r)) ∧ RealSUNTF235.IsStratified φ\n",
+    "state": "preparing",
+    "target_digest": "5b1f6f39263724b6b82e9b4d0f12f3328077ff963d73c272ea029b7cac73233a"
+  },
+  "target_id": "proposition"
+}
