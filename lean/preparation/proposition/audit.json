@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both label sets are nonempty. Distinct labels may carry the same vector in a layer, as allowed by the definition of a finite sequence in §2.",
+      "clause": "existence-domain",
+      "conclusion": "An affirmative answer to Example 4.4 supplies one family satisfying both layerwise unit norm tightness and stratification, and such a family answers that question affirmatively.",
+      "definitions": "Bijections identify the paper's layer and column sets with Fin 3 and Fin 5. A choice of orthonormal basis identifies each real two-dimensional layer space isometrically with EuclideanSpace ℝ (Fin 2).",
+      "dependencies": "Example 4.4 fixes the parameter triple. Definition 3.2 supplies the common labelling and the conjunction, and §2 supplies the finite sequence convention.",
+      "hypotheses": "The field is real, each layer has dimension two, and all layers have the same five column labels. The target imposes no injectivity on the family.",
+      "nonvacuity": "The explicit upstream witness uses three layers of five vectors. In each layer the vector (1,0) and either of the vectors with second coordinate of magnitude √(5/8) span the plane.",
+      "quantifiers": "One existentially quantified family has three layer labels and five shared column labels. Both predicates hold for that same family.",
+      "scope_and_credit": "Brinkley, Fickus, Jasper and Mixon pose the real three-layer question in Example 4.4. TrureTuring's separate construction gives the affirmative answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector fails unit norm. Repeated vectors and antipodal vectors remain permitted by the unit norm predicate.",
+      "clause": "unit-norm",
+      "conclusion": "Each of the fifteen vector entries of any witness lies on the unit circle in its layer's orthonormal coordinates.",
+      "definitions": "The Lean norm is the Euclidean norm from the real inner product. The equality with 1 is the unit vector condition in Definition 3.2.",
+      "dependencies": "Definition 3.2 and the unit norm tight frame terminology in §2 impose this equality. PiL2 provides the Euclidean norm used in the Lean predicate.",
+      "hypotheses": "The vector at every labelled position must have norm exactly one. Distinct labels are allowed to select equal unit vectors.",
+      "nonvacuity": "The witness uses (1,0) and vectors (u, ±v) with u² = 3/8 and v² = 5/8, so every type of entry has squared norm one.",
+      "quantifiers": "The outer universal quantifier over layers instantiates IsUNTF at each layer. Inside it the norm equality holds for each of the five labels.",
+      "scope_and_credit": "The four paper authors use unit vectors throughout Definition 3.2. The unit norm checks for the three-layer witness occur in the fixed TrureTuring result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes x = 0, for which both sides vanish. A collinear layer fails the equality on a nonzero perpendicular test vector, since A is positive.",
+      "clause": "tightness-in-each-layer",
+      "conclusion": "The equality is equivalent to ΦᵣΦᵣ* = A I in each layer. With five unit vectors, taking traces gives 2A = 5, so the displayed existential scalar is forced to equal 5/2.",
+      "definitions": "The sum is the quadratic form of the frame operator ΦᵣΦᵣ*. Over ℝ the square of the absolute inner product equals the ordinary square. Polarization recovers the self-adjoint operator from its quadratic form.",
+      "dependencies": "Section 2 gives the synthesis map, frame operator and tightness criterion. Definition 3.2 imposes unit norm tightness separately for each layer.",
+      "hypotheses": "The scalar A is strictly positive and the equality covers all vectors of the real plane. Positivity forces the frame operator to be invertible, which gives the spanning condition in §2.",
+      "nonvacuity": "Each witness layer has one (1,0) and two copies each of (u,v) and (u,−v). Its mixed terms cancel and its diagonal frame-operator entries are 1+4u² = 4v² = 5/2.",
+      "quantifiers": "For each r the predicate chooses A before quantifying over x. Thus one bound works for all test vectors in a layer, and the quantifier permits choosing the bound separately for each layer.",
+      "scope_and_credit": "The paper supplies the tightness condition and exhibits the underlying layer in Example 4.4. The fixed upstream result checks the three chosen permutations of the columns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal pairs are excluded, and reversing a distinct pair leaves the square unchanged. The definition permits Λ = 0, while tightness for these dimensions forces 3/8.",
+      "clause": "shared-stratification",
+      "conclusion": "All off-diagonal entries of the mean of the three squared Gram matrices equal Λ. Tightness and unit norms then force the Welch value 3/8, in agreement with Theorem 4.1(a).",
+      "definitions": "At R = 3 the prefactor is exactly 1/3. Each summand is the squared absolute inner product from Definition 3.2 because the inner product is real.",
+      "dependencies": "Definition 3.2 gives the equation and Theorem 4.1(a) identifies its value in a SUNTF. The target uses the definition directly, without requiring the value as a premise.",
+      "hypotheses": "The comparison uses unequal column labels. It imposes no condition of pointwise inequality between the two vectors associated to those labels.",
+      "nonvacuity": "Pairs involving the first column have each square 3/8. Other pairs have one square 1 and two squares 1/16 in the witness, yielding the same average.",
+      "quantifiers": "A single nonnegative real Λ is chosen before both labels. Every ordered pair of distinct labels must satisfy the equality over the same three layers.",
+      "scope_and_credit": "The stratification predicate comes from the paper. The exact sign pattern that makes its averages constant for three layers is verified by the fixed upstream result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "50f4a248355e27d070f411433ad691c9eed8636747448becf8febcbba7b4dd23",
+  "repository": "lean4human/L4H-20261209-094458-F16E-RealStratifiedUnitNormTightFrameTwoFiveThree",
+  "reviewer_operation": "site-review-6dAJ-dvO20-abGXipoRG1dJQq5vIH678HLDKP1lhEqk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Example 4.4 in the fixed arXiv v1 asks exactly for existence at the real triple (2,5,3), and Definition 3.2 with §2 supplies all mathematical conditions. The frozen manuscript and Lean target preserve the common label sets, fixed real dimension, unit norms, tightness in every layer and a single mean squared inner product for every unequal label pair. Bijections of labels and orthonormal coordinates give both translations. Real polarization recovers the frame operator equality from Lean's quadratic form, and real absolute squares equal ordinary squares. The fixed existence target records the affirmative proposition. Example 4.4 leaves it open in v1 and provides the two-layer citation and five-layer construction for the eventual-threshold example. The affirmative three-layer answer comes from the separate fixed TrureTuring declaration.",
+  "source_digest": "c7d0dadee09b15a65337a76e362661c8227e4ebf6b7005980e6746d1ac54bd72",
+  "target_id": "proposition"
+}
